@@ -7,12 +7,12 @@ from fastapi.responses import StreamingResponse
 
 router = APIRouter()
 
-# ── Helpers ──────────────────────────────────────────────────────────────────
+# Helper Functions
 def _output_filename(original: str, mode: str) -> str:
     """Backend decides the output filename and extension."""
     if mode == "encrypt":
         return f"{original}.enc"
-    # decrypt: strip .enc if present
+    # Remove .enc File Extension If Present
     if original.endswith(".enc"):
         return original[:-4]
     return f"decrypted_{original}"
@@ -23,7 +23,7 @@ def _event(obj: dict) -> str:
 def _progress(step: str, pct: int) -> str:
     return _event({"type": "progress", "step": step, "pct": pct})
 
-# ── /inspect — check if a file is SecureFile-encrypted ───────────────────────
+# Check If File Is SecureFile Encrypted 
 @router.post("/inspect")
 async def inspect_file(file: UploadFile):
     from crypto.aes import MAGIC, HEADER_SIZE, ALGO_AES, ALGO_CAESAR
@@ -34,7 +34,7 @@ async def inspect_file(file: UploadFile):
         return {"encrypted": True, "algorithm": algo}
     return {"encrypted": False, "algorithm": None}
 
-# ── /process — streaming NDJSON response ─────────────────────────────────────
+# Streaming NDJSON Response
 @router.post("/process")
 async def process_file(
     file: UploadFile,

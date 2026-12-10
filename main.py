@@ -6,7 +6,7 @@ app = FastAPI(title="SecureFile API")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://secure-file.vercel.app", "http://localhost:5173", "http://192.168.1.69:5173"],
+    allow_origins=["http://secur-file.vercel.app", "https://secur-file.vercel.app", "http://localhost:5173", "http://192.168.1.69:5173"],
     allow_methods=["*"],
     allow_headers=["*"],
 )

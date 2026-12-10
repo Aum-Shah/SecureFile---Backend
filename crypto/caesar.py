@@ -11,7 +11,6 @@ def caesar_encrypt(data: bytes, shift: int) -> bytes:
     payload = bytes((b + shift) % 256 for b in data)
     return header + payload
 
-
 def caesar_decrypt(data: bytes, shift: int) -> bytes:
     if not is_encrypted(data):
         raise ValueError(
